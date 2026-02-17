@@ -16,10 +16,13 @@ app.use(express.static("public"))//for serving files
 
 //router starts here
 import userRouter from './routes/user.routes.js'
+import todoRouter from './routes/todo.routes.js'
 
-app.use("/api/v1/user",userRouter)
 //this will make url look like 
-//http://localhost:3000/api/v1/user/register
+//http://localhost:5000/api/v1/user/register
+app.use("/api/v1/user",userRouter)
 
+//for crud operation on todo
+app.use("/api/v1/todo",todoRouter)
 
 export default app
